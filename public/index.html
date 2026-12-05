@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Borrow & Give: share what you have</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+/* Layer 1: Core Colors */
+--gray-00:#FFFFFF;--gray-50:#F6F6F6;--gray-100:#EEEEEE;--gray-200:#DCDCDC;--gray-300:#C4C4C4;--gray-400:#A8A8A8;--gray-450:#9B9B9B;--gray-500:#808080;--gray-600:#666666;--gray-700:#454545;--gray-750:#313131;--gray-800:#272727;--gray-850:#1F1F1F;--gray-870:#181818;--gray-1000:#000000;
+--pri-00:#F1FAF8;--pri-50:#E4F5F1;--pri-100:#CDEBE4;--pri-200:#A8DBD0;--pri-300:#7CC7B8;--pri-400:#55B2A2;--pri-500:#2E8B7A;--pri-600:#247062;--pri-700:#1B574C;--pri-800:#134037;--pri-900:#0C2A24;--pri-1000:#06150F;
+/* Layer 2: Color System (Light, Dark) */
+--surface:light-dark(var(--gray-00),var(--gray-870));
+--surface-subtle:light-dark(var(--gray-50),var(--gray-850));
+--surface-hover:light-dark(var(--gray-100),var(--gray-800));
+--surface-2:light-dark(var(--gray-100),var(--gray-800));
+--surface-2-hover:light-dark(var(--gray-200),var(--gray-750));
+--surface-2-subtle:light-dark(var(--gray-100),var(--gray-750));
+--surface-info-subtle:light-dark(var(--pri-100),var(--pri-900));
+--action:light-dark(var(--pri-600),var(--pri-400));
+--action-hover:light-dark(var(--pri-700),var(--pri-300));
+--action-click:light-dark(var(--pri-800),var(--pri-200));
+--text:light-dark(var(--gray-1000),var(--gray-50));
+--text-2:light-dark(var(--gray-700),var(--gray-200));
+--text-3:light-dark(var(--gray-600),var(--gray-400));
+--text-inv:light-dark(var(--gray-00),var(--gray-850));
+--text-info:light-dark(var(--pri-700),var(--pri-300));
+--hero-from:light-dark(var(--gray-1000),var(--gray-00));
+--hero-to:light-dark(var(--gray-600),var(--gray-450));
+--border:light-dark(var(--gray-200),var(--gray-750));
+--border-3:var(--gray-500);
+--border-action:light-dark(var(--pri-500),var(--pri-400));
+/* spacing and radius */
+--s0:0;--s25:2px;--s50:4px;--s75:8px;--s100:12px;--s200:16px;--s300:24px;--s400:32px;--s500:40px;--s600:48px;--s700:64px;--s800:80px;--s900:96px;
+--r6:6px;--r8:8px;--r12:12px;--r16:16px;--r24:24px;--rfull:9999px;
+--font:Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;
+--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--s800));scroll-behavior:smooth;height:100%}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+body{background:var(--surface);color:var(--text);font:400 16px/24px var(--font);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:inherit;text-decoration:none}
+/* text styles */
+.h1{font:400 60px/60px var(--font)}.h2{font:400 48px/48px var(--font)}.h3{font:400 36px/40px var(--font)}.h5{font:400 24px/32px var(--font)}
+.t-title1{font:500 20px/28px var(--font)}.t-title3{font:500 16px/24px var(--font)}.t-title4{font:500 14px/20px var(--font)}
+.t-body3{font:400 16px/24px var(--font)}.t-body5{font:500 14px/20px var(--font)}.t-body6{font:400 14px/20px var(--font)}
+.t-btnmd{font:600 16px/24px var(--font)}.t-btnsm{font:600 14px/20px var(--font)}
+.t-cap3{font:600 12px/16px var(--font)}.t-cap4{font:500 12px/16px var(--font)}.t-cap5{font:400 12px/16px var(--font)}
+.h1,.h2,.h3,.h5{text-wrap:balance}
+@media(max-width:899px){.h1,.h2{font:400 36px/40px var(--font)}.h3{font:400 30px/36px var(--font)}}
+@media(max-width:479px){.h1,.h2{font:400 30px/36px var(--font)}.h3{font:400 24px/32px var(--font)}}
+.mute{color:var(--text-3)}.sec{color:var(--text-2)}
+.wrap{max-width:1264px;margin-inline:auto;padding-inline:var(--s200)}
+@media(min-width:768px){.wrap{padding-inline:var(--s400)}}
+section{padding-block:var(--s900)}
+@media(max-width:767px){section{padding-block:var(--s700)}}
+.rule{height:1px;background:var(--border)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s75);border:0;border-radius:var(--r8);cursor:pointer;color:var(--text);transition:background-color 300ms var(--ease),color 300ms var(--ease)}
+.btn-md{padding:var(--s75) var(--s200);min-height:44px}.btn-sm{padding:var(--s75) var(--s100);min-height:36px}
+@media(max-width:767px){.btn-sm{min-height:44px}}
+.btn-primary{background:var(--action);color:var(--text-inv)}
+.btn-primary:hover{background:var(--action-hover)}.btn-primary:active{background:var(--action-click)}
+.btn-secondary{background:var(--surface-2)}.btn-secondary:hover{background:var(--surface-2-hover)}
+.btn[aria-pressed=true]{background:var(--surface-2);color:var(--text)}
+:is(.btn,.chip,.field,a):focus-visible{outline:2px solid var(--border-action);outline-offset:2px}
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s200);min-height:var(--s700)}
+.nav{display:flex;gap:var(--s300);color:var(--text-2)}.nav a:hover{color:var(--text)}
+.acts{display:flex;gap:var(--s75);align-items:center}
+.nw{white-space:nowrap}
+.hdr .rule{position:absolute;left:0;right:0;bottom:0}
+@media(max-width:767px){.nav{display:none}}
+@media(max-width:479px){.hide-s{display:none}}
+/* hero */
+.hero{padding-top:var(--s900)}
+.grad{max-width:680px;color:var(--hero-from);background:linear-gradient(90deg,var(--hero-from),var(--hero-to));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{max-width:680px;margin-top:var(--s300);color:var(--text-2)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s100);margin-top:var(--s400)}
+/* tagline */
+.tag p{max-width:1200px}
+.w{opacity:.2;transition:opacity 300ms var(--ease)}.on .w{opacity:1}
+@media(prefers-reduced-motion:reduce){.w{opacity:1;transition:none}}
+/* bento */
+.head{max-width:680px;margin-bottom:var(--s600)}.head p{margin-top:var(--s200);color:var(--text-2)}
+.bento{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s200)}
+.panel{background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--r16);padding:var(--s400);display:flex;flex-direction:column;gap:var(--s100)}
+.panel p{color:var(--text-2)}
+.panel.big{grid-row:span 2;justify-content:space-between;padding:var(--s500)}
+.tagline-badge{align-self:flex-start}
+@media(max-width:767px){.bento{grid-template-columns:1fr}.panel.big{grid-row:auto}}
+/* how */
+.how{display:grid;grid-template-columns:1fr 1.2fr;gap:var(--s700);align-items:start}
+.how ol{list-style:none;padding:0}
+.how li{display:grid;grid-template-columns:var(--s600) 1fr;gap:var(--s200);padding-block:var(--s300)}
+.how li:first-child{padding-top:0}.how li p{color:var(--text-2);margin-top:var(--s50)}
+.num{font:500 14px/20px var(--mono);color:var(--text-3)}
+@media(max-width:767px){.how{grid-template-columns:1fr;gap:var(--s400)}}
+/* explore */
+.ctl{display:flex;flex-wrap:wrap;gap:var(--s100);align-items:center;margin-bottom:var(--s300)}
+.field{background:var(--surface);color:var(--text);border:1px solid var(--border-3);border-radius:var(--r8);padding:var(--s75) var(--s100);min-height:44px;font:400 16px/24px var(--font)}
+.field::placeholder{color:var(--text-3)}
+#q{flex:1 1 240px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s75)}
+.chip{border:0;cursor:pointer;background:var(--surface-2);color:var(--text);border-radius:var(--rfull);padding:var(--s75) var(--s200);min-height:44px;transition:background-color 300ms var(--ease)}
+.chip:hover{background:var(--surface-2-hover)}
+.chip[aria-pressed=true]{background:var(--action);color:var(--text-inv)}
+.chip[aria-pressed=true]::before{content:"\2713\00a0"}
+.count{margin-bottom:var(--s200)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s200)}
+.card{background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--r16);padding:var(--s75);display:flex;flex-direction:column;gap:var(--s75);transition:background-color 300ms var(--ease)}
+.card:hover{background:var(--surface-hover)}
+.thumb{background:var(--surface-2-subtle);border-radius:var(--r8);min-height:var(--s800);display:flex;align-items:flex-end;padding:var(--s100);color:var(--text-2)}
+.cbody{display:flex;flex-direction:column;gap:var(--s75);padding:var(--s75);flex:1}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:var(--s75)}
+.badge{padding:var(--s25) var(--s75);border-radius:var(--rfull);background:var(--surface-2);color:var(--text)}
+.badge.free{background:var(--surface-info-subtle);color:var(--text-info)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s75);margin-top:auto;padding-top:var(--s75)}
+.empty{padding:var(--s700) var(--s300);text-align:center;background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--r16)}
+.empty p{margin:var(--s75) 0 var(--s300);color:var(--text-2)}
+.note{margin-top:var(--s300)}
+/* cta and footer */
+.cta{background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--r24);padding:var(--s600);display:flex;flex-wrap:wrap;gap:var(--s400);align-items:center;justify-content:space-between}
+.cta p{margin-top:var(--s100);color:var(--text-2);max-width:480px}
+footer{padding-block:var(--s400)}
+.fin{display:flex;flex-wrap:wrap;gap:var(--s200);justify-content:space-between;padding-top:var(--s400);color:var(--text-3)}
+[hidden]{display:none!important}
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s75);margin-bottom:var(--s300)}
+.chip[aria-selected=true]{background:var(--action);color:var(--text-inv)}
+.chip[aria-selected=true]::before{content:"\2713\00a0"}
+.list{display:grid;gap:var(--s100)}
+.rcard{background:var(--surface-subtle);border:1px solid var(--border);border-radius:var(--r16);padding:var(--s200);display:grid;gap:var(--s75)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s100);flex-wrap:wrap}
+.acts2{display:flex;gap:var(--s75);flex-wrap:wrap}
+.thread{display:grid;gap:var(--s75);max-height:260px;overflow:auto;padding:var(--s75);background:var(--surface-subtle);border-radius:var(--r8)}
+.bubble{background:var(--surface-2);border-radius:var(--r8);padding:var(--s75) var(--s100)}
+.bubble.me{background:var(--surface-info-subtle);color:var(--text-info)}
+.bubble p{white-space:pre-wrap;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + var(--s300));z-index:50;max-width:calc(100% - var(--s400));background:var(--action);color:var(--text-inv);border-radius:var(--r8);padding:var(--s75) var(--s200)}
+dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--r16);padding:var(--s300);width:min(480px,calc(100% - var(--s400)));max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.form{display:grid;gap:var(--s100)}
+.form label{display:grid;gap:var(--s50);color:var(--text-2)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s100)}
+.form textarea.field{min-height:80px;resize:vertical}
+.fbtns{display:flex;gap:var(--s75);justify-content:flex-end;margin-top:var(--s75);flex-wrap:wrap}
+.alert{color:var(--text);background:var(--surface-2);border-radius:var(--r8);padding:var(--s75) var(--s100)}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap bar">
+    <a class="t-title1" href="#top">Borrow &amp; Give</a>
+    <nav class="nav t-title4" aria-label="Main">
+      <a href="#share">Ways to share</a><a href="#how">How it works</a><a href="#explore">Explore</a><a href="#dashboard" id="navDash">Dashboard <span class="badge t-cap3" id="unread" hidden></span></a>
+    </nav>
+    <div class="acts">
+      <button class="btn btn-secondary btn-sm t-btnsm" id="theme" type="button">Switch theme</button>
+      <span class="t-body5 hide-s" id="who" hidden></span>
+      <button class="btn btn-secondary btn-sm t-btnsm hide-s" id="btn-login" type="button">Log in</button>
+      <button class="btn btn-primary btn-sm t-btnsm" id="btn-signup" type="button">Sign up</button>
+      <button class="btn btn-secondary btn-sm t-btnsm" id="btn-logout" type="button" hidden>Log out</button>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<main id="top">
+<section class="hero wrap" style="padding-bottom:var(--s400)">
+  <h1 class="h1 grad">Borrow what you need<br>Share what you own</h1>
+  <p class="t-body3 sub">Students from different colleges list calculators, books, cameras and hostel essentials. Borrow for a few days, rent for a small fee, or pick up something free.</p>
+  <div class="row">
+    <a class="btn btn-primary btn-md t-btnmd" href="#explore">Browse items</a>
+    <button class="btn btn-secondary btn-md t-btnmd" id="btn-list" type="button">List an item</button>
+  </div>
+</section>
+
+<section class="tag wrap">
+  <p class="h2" id="tagline">Share what you have. Find what you need. Make student life easier.</p>
+</section>
+
+<section class="wrap" id="share" style="padding-top:0">
+  <div class="head">
+    <h2 class="h3">Three ways to share</h2>
+    <p class="t-body3">One marketplace, three kinds of exchange, so every student can save money, earn a little or help someone out.</p>
+  </div>
+  <div class="bento">
+    <div class="panel big">
+      <div>
+        <h3 class="h5">Borrow</h3>
+        <p class="t-body3" style="margin-top:var(--s100)">Need a calculator for five days? Send a request with your start and return dates. The owner accepts or declines, and you arrange the handover through messages.</p>
+      </div>
+      <span class="badge t-cap3 tagline-badge">Free for the borrower</span>
+    </div>
+    <div class="panel">
+      <h3 class="t-title1">Rent</h3>
+      <p class="t-body3">Own a DSLR you rarely use? Set a daily price such as ₹100 and earn from something already sitting in your room.</p>
+    </div>
+    <div class="panel">
+      <h3 class="t-title1">Give away</h3>
+      <p class="t-body3">Finished a semester or leaving your hostel? List books and essentials for free so the next student gets a second use out of them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="how" style="padding-top:0">
+  <div class="how">
+    <div>
+      <h2 class="h3">From request to handover in four steps</h2>
+      <p class="t-body3 sec" style="margin-top:var(--s200);max-width:480px">Your dashboard keeps listings, requests, wishlist and notifications in one place.</p>
+    </div>
+    <ol>
+      <li><span class="num">01</span><div><h3 class="t-title3">Create your profile</h3><p class="t-body6">Add your name, college, course, year of study and city.</p></div></li>
+      <li><span class="num">02</span><div><h3 class="t-title3">Find or list an item</h3><p class="t-body6">Search by category, college, city, price and availability, or post something of your own with photos.</p></div></li>
+      <li><span class="num">03</span><div><h3 class="t-title3">Send a request</h3><p class="t-body6">Pick your start and return dates and add a message. The owner reviews it.</p></div></li>
+      <li><span class="num">04</span><div><h3 class="t-title3">Meet, hand over, return</h3><p class="t-body6">Agree on a pickup spot in chat, then track the return so nothing gets lost.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap" id="explore" style="padding-top:0">
+  <div class="head">
+    <h2 class="h3">Explore what students are sharing</h2>
+    <p class="t-body3">Filter by exchange type or category, then send a request to the owner.</p>
+  </div>
+  <div class="ctl">
+    <input class="field" id="q" type="search" placeholder="Search calculator, book, camera" aria-label="Search items">
+    <select class="field" id="cat" aria-label="Category"><option value="all">All categories</option></select>
+  </div>
+  <div class="ctl">
+    <div class="chips" role="group" aria-label="Exchange type">
+      <button class="chip t-btnsm" type="button" data-type="all" aria-pressed="true">All</button>
+      <button class="chip t-btnsm" type="button" data-type="borrow" aria-pressed="false">Borrow</button>
+      <button class="chip t-btnsm" type="button" data-type="rent" aria-pressed="false">Rent</button>
+      <button class="chip t-btnsm" type="button" data-type="free" aria-pressed="false">Free</button>
+    </div>
+  </div>
+  <p class="count t-body6 mute" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h3 class="t-title1">Nothing matches yet</h3>
+    <p class="t-body3">Try another category or clear the search to see every listing.</p>
+    <button class="btn btn-secondary btn-md t-btnmd" id="clear" type="button">Clear filters</button>
+  </div>
+</section>
+
+<section class="wrap" id="dashboard" style="padding-top:0">
+  <div class="head">
+    <h2 class="h3">Your dashboard</h2>
+    <p class="t-body3">Manage requests, listings, saved items and alerts in one place.</p>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Dashboard sections">
+    <button class="chip t-btnsm" type="button" role="tab" data-tab="received" aria-selected="true">Requests received</button>
+    <button class="chip t-btnsm" type="button" role="tab" data-tab="sent" aria-selected="false">Requests sent</button>
+    <button class="chip t-btnsm" type="button" role="tab" data-tab="listings" aria-selected="false">My listings</button>
+    <button class="chip t-btnsm" type="button" role="tab" data-tab="saved" aria-selected="false">Saved items</button>
+    <button class="chip t-btnsm" type="button" role="tab" data-tab="alerts" aria-selected="false">Alerts</button>
+  </div>
+  <div id="dashBody" aria-live="polite"></div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="cta">
+    <div>
+      <h2 class="h3">List your first item today</h2>
+      <p class="t-body3">Something unused in your room could be exactly what another student needs this week.</p>
+    </div>
+    <button class="btn btn-primary btn-md t-btnmd" id="btn-cta" type="button">Create an account</button>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="rule"></div>
+  <div class="fin t-body6">
+    <span>Borrow &amp; Give: share what you have, find what you need.</span>
+    <span>Reviews and reporting keep the community trustworthy</span>
+  </div>
+</footer>
+
+<dialog id="authDlg" aria-labelledby="authTitle">
+  <form class="form" id="authForm" novalidate>
+    <h2 class="h5" id="authTitle">Log in</h2>
+    <div class="form" id="suFields" hidden>
+      <label class="t-cap4">Full name<input class="field" name="name" autocomplete="name" maxlength="60"></label>
+      <div class="two">
+        <label class="t-cap4">College<input class="field" name="college" maxlength="100"></label>
+        <label class="t-cap4">City<input class="field" name="city" autocomplete="address-level2" maxlength="60"></label>
+      </div>
+      <div class="two">
+        <label class="t-cap4">Course<input class="field" name="course" maxlength="80"></label>
+        <label class="t-cap4">Year of study<input class="field" name="year" type="number" min="1" max="8"></label>
+      </div>
+    </div>
+    <label class="t-cap4">Email<input class="field" name="email" type="email" autocomplete="email" maxlength="254"></label>
+    <label class="t-cap4">Password<input class="field" name="password" type="password" autocomplete="current-password" maxlength="128"></label>
+    <p class="alert t-body6" id="authErr" role="alert" hidden></p>
+    <div class="fbtns" id="demoRow">
+      <button class="btn btn-secondary btn-sm t-btnsm" type="button" id="fillDemo" style="width:100%">Fill demo student login (aarav@demo.edu)</button>
+    </div>
+    <div class="fbtns">
+      <button class="btn btn-secondary btn-md t-btnmd" type="button" id="authSwitch">Create an account instead</button>
+      <button class="btn btn-secondary btn-md t-btnmd" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-md t-btnmd" type="submit" id="authSubmit">Log in</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="listDlg" aria-labelledby="listTitle">
+  <form class="form" id="listForm" novalidate>
+    <h2 class="h5" id="listTitle">List an item</h2>
+    <label class="t-cap4">Title<input class="field" name="title" maxlength="100"></label>
+    <div class="two">
+      <label class="t-cap4">Category<select class="field" name="category"></select></label>
+      <label class="t-cap4">Condition<select class="field" name="condition"></select></label>
+    </div>
+    <div class="two">
+      <label class="t-cap4">Exchange type<select class="field" name="type"><option value="borrow">Borrow (free loan)</option><option value="rent">Rent (paid)</option><option value="free">Give away</option></select></label>
+      <label class="t-cap4" id="priceRow">Price per day in ₹<input class="field" name="price" type="number" min="1" step="1"></label>
+    </div>
+    <div class="two">
+      <label class="t-cap4">College<input class="field" name="college" maxlength="100"></label>
+      <label class="t-cap4">City<input class="field" name="city" maxlength="60"></label>
+    </div>
+    <label class="t-cap4">Pickup location<input class="field" name="pickup" maxlength="200"></label>
+    <label class="t-cap4">Description<textarea class="field" name="description" maxlength="1000"></textarea></label>
+    <p class="alert t-body6" id="listErr" role="alert" hidden></p>
+    <div class="fbtns">
+      <button class="btn btn-secondary btn-md t-btnmd" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-md t-btnmd" type="submit">Publish listing</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="reqDlg" aria-labelledby="reqTitle">
+  <form class="form" id="reqForm" novalidate>
+    <h2 class="h5" id="reqTitle">Send a request</h2>
+    <div class="two" id="dateRow">
+      <label class="t-cap4">Start date<input class="field" name="start" type="date"></label>
+      <label class="t-cap4">Return date<input class="field" name="end" type="date"></label>
+    </div>
+    <label class="t-cap4">Message to the owner<textarea class="field" name="message" maxlength="500"></textarea></label>
+    <p class="alert t-body6" id="reqErr" role="alert" hidden></p>
+    <div class="fbtns">
+      <button class="btn btn-secondary btn-md t-btnmd" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-md t-btnmd" type="submit">Send request</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="convDlg" aria-labelledby="convTitle">
+  <div class="form">
+    <h2 class="h5" id="convTitle">Request</h2>
+    <p class="t-body6 sec" id="convInfo"></p>
+    <div class="acts2" id="convActs"></div>
+    <div class="thread" id="thread" tabindex="0" aria-label="Messages"></div>
+    <form class="form" id="msgForm" novalidate>
+      <label class="t-cap4">Message<textarea class="field" name="body" maxlength="1000"></textarea></label>
+      <p class="alert t-body6" id="msgErr" role="alert" hidden></p>
+      <div class="fbtns">
+        <button class="btn btn-secondary btn-md t-btnmd" type="button" data-close>Close</button>
+        <button class="btn btn-primary btn-md t-btnmd" type="submit" id="msgSend">Send</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="revDlg" aria-labelledby="revTitle">
+  <form class="form" id="revForm" novalidate>
+    <h2 class="h5" id="revTitle">Leave a review</h2>
+    <label class="t-cap4">Rating<select class="field" name="rating"><option value="5">5 stars, excellent</option><option value="4">4 stars, good</option><option value="3">3 stars, okay</option><option value="2">2 stars, poor</option><option value="1">1 star, bad</option></select></label>
+    <label class="t-cap4">Comment (optional)<textarea class="field" name="comment" maxlength="500"></textarea></label>
+    <p class="alert t-body6" id="revErr" role="alert" hidden></p>
+    <div class="fbtns">
+      <button class="btn btn-secondary btn-md t-btnmd" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-md t-btnmd" type="submit">Save review</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="repDlg" aria-labelledby="repTitle">
+  <form class="form" id="repForm" novalidate>
+    <h2 class="h5" id="repTitle">Report</h2>
+    <label class="t-cap4">What is wrong?<textarea class="field" name="reason" maxlength="500"></textarea></label>
+    <p class="alert t-body6" id="repErr" role="alert" hidden></p>
+    <div class="fbtns">
+      <button class="btn btn-secondary btn-md t-btnmd" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-md t-btnmd" type="submit">Send report</button>
+    </div>
+  </form>
+</dialog>
+
+<p class="toast t-btnsm" id="toast" role="status" hidden></p>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(){try{return localStorage.getItem("bg_token")}catch(e){return null}},set(v){try{v?localStorage.setItem("bg_token",v):localStorage.removeItem("bg_token")}catch(e){}}};
+const S={token:store.get(),user:null,q:"",type:"all",cat:"all",items:[],total:0,requested:new Set(),reqItem:null,seq:0,saved:new Set(),editId:null};
+const label={borrow:"Borrow",rent:"Rent",free:"Free"};
+const price=i=>i.type==="rent"?"₹"+i.price+" per day":i.type==="free"?"Free to keep":"Free to borrow";
+const grid=$("#grid"),count=$("#count"),empty=$("#empty"),cat=$("#cat");
+
+async function api(method,path,body){
+  const h={"Content-Type":"application/json"};if(S.token)h.Authorization="Bearer "+S.token;
+  const r=await fetch("/api"+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+  let d=null;try{d=await r.json()}catch(e){}
+  if(!r.ok){
+    if(r.status===401&&S.token&&!path.startsWith("/auth/")){setSession(null,null)}
+    throw new Error((d&&d.error&&d.error.message)||"Request failed ("+r.status+")");
+  }
+  return d;
+}
+function show(el,msg){el.textContent=msg?"Error: "+msg:"";el.hidden=!msg}
+function setSession(token,user){
+  S.token=token;S.user=user;store.set(token);
+  if(!token)S.requested=new Set();
+  $("#who").textContent=user?user.name:"";$("#who").hidden=!user;
+  $("#btn-login").hidden=!!user;$("#btn-signup").hidden=!!user;$("#btn-logout").hidden=!user;
+  onSession();
+}
+const OPEN=["pending","accepted","handed_over"];
+async function loadRequested(){
+  if(!S.user)return false;
+  try{
+    const n=new Set((await api("GET","/me/requests/sent")).requests.filter(r=>OPEN.includes(r.status)).map(r=>r.item_id));
+    const changed=n.size!==S.requested.size||[...n].some(x=>!S.requested.has(x));S.requested=n;return changed;
+  }catch(e){return false}
+}
+function draw(){
+  grid.innerHTML=S.items.map(i=>{
+    const own=S.user&&i.owner_id===S.user.id,req=S.requested.has(i.id),gone=i.status!=="available";
+    const txt=own?"Your item":req?"Requested":gone?"Reserved":"Request";
+    return `<article class="card"><div class="thumb t-cap4">${esc(i.category)}</div><div class="cbody"><div class="meta"><span class="badge t-cap3${i.type==="free"?" free":""}">${label[i.type]}</span><span class="t-cap5 mute">${esc(i.condition)}</span></div><h3 class="t-title3">${esc(i.title)}</h3><p class="t-cap5 mute">${esc(i.owner_name)}, ${esc(i.college)}, ${esc(i.city)}</p><div class="foot"><span class="t-body5">${price(i)}</span><button class="btn btn-primary btn-sm t-btnsm" type="button" data-id="${i.id}" aria-pressed="${req}"${own||req||gone?" disabled":""}>${txt}</button></div><div class="acts2"><button class="btn btn-secondary btn-sm t-btnsm" type="button" data-save="${i.id}" aria-pressed="${S.saved.has(i.id)}">${S.saved.has(i.id)?"Saved":"Save"}</button>${own?"":`<button class="btn btn-secondary btn-sm t-btnsm" type="button" data-report="${i.id}">Report</button>`}</div></div></article>`;
+  }).join("");
+  count.textContent="Showing "+S.items.length+" of "+S.total+" items";
+  empty.hidden=S.items.length>0;
+}
+async function load(){
+  const my=++S.seq,p=new URLSearchParams({per_page:"24"});
+  if(S.q)p.set("q",S.q);if(S.type!=="all")p.set("type",S.type);if(S.cat!=="all")p.set("category",S.cat);
+  try{
+    const d=await api("GET","/items?"+p);
+    if(my!==S.seq)return;                       // a newer search is already running
+    S.items=d.items;S.total=d.total;draw();
+  }catch(e){if(my===S.seq){grid.innerHTML="";count.textContent="Could not load items: "+e.message;empty.hidden=true}}
+}
+let timer;
+$("#q").addEventListener("input",e=>{S.q=e.target.value;clearTimeout(timer);timer=setTimeout(load,250)});
+cat.addEventListener("change",e=>{S.cat=e.target.value;load()});
+document.querySelectorAll(".chips .chip").forEach(b=>b.addEventListener("click",()=>{
+  S.type=b.dataset.type;
+  document.querySelectorAll(".chips .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  load();
+}));
+$("#clear").addEventListener("click",()=>{
+  S.q="";S.type="all";S.cat="all";$("#q").value="";cat.value="all";
+  document.querySelectorAll(".chips .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.type==="all"));load();
+});
+
+/* dialogs */
+document.querySelectorAll("dialog [data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+let authMode="login";
+function openAuth(mode){
+  authMode=mode;const su=mode==="signup";
+  $("#authTitle").textContent=su?"Create your account":"Log in";$("#authSubmit").textContent=su?"Sign up":"Log in";
+  $("#authSwitch").textContent=su?"I already have an account":"Create an account instead";
+  $("#suFields").hidden=!su;$("#demoRow").hidden=su;$("#authForm").password.autocomplete=su?"new-password":"current-password";
+  show($("#authErr"),"");$("#authDlg").showModal();
+}
+$("#btn-login").onclick=()=>openAuth("login");
+$("#btn-signup").onclick=()=>openAuth("signup");
+$("#btn-cta").onclick=()=>S.user?document.getElementById("explore").scrollIntoView():openAuth("signup");
+$("#authSwitch").onclick=()=>openAuth(authMode==="login"?"signup":"login");
+$("#fillDemo").onclick=()=>{const f=$("#authForm");f.email.value="aarav@demo.edu";f.password.value="password123";};
+$("#authForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target;show($("#authErr"),"");
+  try{
+    if(authMode==="signup"){
+      await api("POST","/auth/register",{name:f.name.value,email:f.email.value,password:f.password.value,college:f.college.value,course:f.course.value,year:f.year.value===""?null:Number(f.year.value),city:f.city.value});
+    }
+    const d=await api("POST","/auth/login",{email:f.email.value,password:f.password.value});
+    setSession(d.token,d.user);f.password.value="";$("#authDlg").close();await loadRequested();load();
+  }catch(err){show($("#authErr"),err.message)}
+});
+$("#btn-logout").onclick=async()=>{try{await api("POST","/auth/logout")}catch(e){}setSession(null,null);load()};
+
+$("#btn-list").onclick=()=>{
+  if(!S.user)return openAuth("login");
+  const f=$("#listForm");if(!f.college.value)f.college.value=S.user.college;if(!f.city.value)f.city.value=S.user.city;
+  S.editId=null;$("#listTitle").textContent="List an item";show($("#listErr"),"");$("#listDlg").showModal();
+};
+$("#listForm").type.addEventListener("change",e=>{$("#priceRow").hidden=e.target.value!=="rent"});
+$("#listForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target;show($("#listErr"),"");
+  const body={title:f.title.value,category:f.category.value,condition:f.condition.value,type:f.type.value,college:f.college.value,city:f.city.value,pickup:f.pickup.value,description:f.description.value};
+  if(body.type==="rent")body.price=f.price.value===""?0:Number(f.price.value);
+  try{await api(S.editId?"PUT":"POST",S.editId?"/items/"+S.editId:"/items",body);note(S.editId?"Listing updated":"Listing published");f.reset();$("#priceRow").hidden=true;$("#listDlg").close();load();loadTab()}catch(err){show($("#listErr"),err.message)}
+});
+
+function startRequest(it){
+  if(!it)return;
+  if(!S.user)return openAuth("login");
+  S.reqItem=it;const f=$("#reqForm");f.reset();
+  $("#reqTitle").textContent="Request: "+it.title;$("#dateRow").hidden=it.type==="free";
+  const today=new Date().toISOString().slice(0,10);f.start.min=today;f.end.min=today;
+  show($("#reqErr"),"");$("#reqDlg").showModal();
+}
+grid.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-id]");if(!b||b.disabled)return;
+  startRequest(S.items.find(i=>i.id===+b.dataset.id));
+});
+$("#reqForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,it=S.reqItem;show($("#reqErr"),"");
+  const body={message:f.message.value};
+  if(it.type!=="free"){body.start_date=f.start.value;body.end_date=f.end.value}
+  try{
+    await api("POST","/items/"+it.id+"/requests",body);
+    S.requested.add(it.id);$("#reqDlg").close();note("Request sent to the owner");loadTab();pollNotes();
+    const b=grid.querySelector('button[data-id="'+it.id+'"]');if(b){b.textContent="Requested";b.disabled=true;b.setAttribute("aria-pressed","true")}
+  }catch(err){show($("#reqErr"),err.message)}
+});
+
+/* ---------- dashboard, requests, messaging, wishlist, alerts, reviews, reports ---------- */
+const D={tab:"received",seq:0,reqs:[],mine:[],saved:[],notes:[],unread:0};
+const STATUS={pending:"Waiting for the owner",accepted:"Accepted",rejected:"Declined",cancelled:"Cancelled",handed_over:"Handed over",returned:"Returned"};
+const OKMSG={accept:"Request accepted. The item is now reserved.",reject:"Request declined.",cancel:"Request cancelled.",handover:"Marked as handed over.",return:"Marked as returned. The item is available again."};
+const DONE=r=>r.status==="returned"||(r.item_type==="free"&&r.status==="handed_over");
+const day=s=>(s||"").slice(0,10);
+function note(msg,err){
+  const t=$("#toast");t.textContent=(err?"Error: ":"")+msg;t.setAttribute("role",err?"alert":"status");t.hidden=false;
+  clearTimeout(note.t);note.t=setTimeout(()=>{t.hidden=true},err?7000:3500);
+}
+const emptyBox=(t,m)=>`<div class="empty"><h3 class="t-title1">${esc(t)}</h3><p class="t-body3">${esc(m)}</p></div>`;
+const errBox=m=>`<div class="empty"><h3 class="t-title1">Something went wrong</h3><p class="t-body3">${esc(m)}</p><button class="btn btn-secondary btn-md t-btnmd" type="button" data-retry>Try again</button></div>`;
+const btn2=(attr,id,text,primary)=>`<button class="btn ${primary?"btn-primary":"btn-secondary"} btn-sm t-btnsm" type="button" ${attr}="${id}">${text}</button>`;
+
+function setUnread(n){
+  D.unread=n;const u=$("#unread");u.textContent=n;u.hidden=!n;
+  document.querySelector('#tabs [data-tab="alerts"]').textContent="Alerts"+(n?" ("+n+")":"");
+}
+async function pollNotes(){
+  if(!S.user)return;
+  try{setUnread((await api("GET","/me/notifications")).unread)}catch(e){}
+  if(await loadRequested()&&S.items.length)draw();   // another student may have accepted, declined or closed a request
+}
+setInterval(pollNotes,30000);
+async function loadSaved(){
+  try{S.saved=new Set((await api("GET","/me/wishlist")).items.map(i=>i.id));if(S.items.length)draw()}catch(e){}
+}
+function onSession(){
+  if(S.user){loadSaved();pollNotes()}else{S.saved=new Set();setUnread(0)}
+  loadTab();
+}
+
+function actBtn(r,act,text,primary){return `<button class="btn ${primary?"btn-primary":"btn-secondary"} btn-sm t-btnsm" type="button" data-act="${act}" data-rid="${r.id}">${text}</button>`}
+function actionsFor(r){
+  const owner=S.user.id===r.owner_id,b=[];
+  if(owner&&r.status==="pending"){b.push(actBtn(r,"accept","Accept",1));b.push(actBtn(r,"reject","Decline"))}
+  if(owner&&r.status==="accepted")b.push(actBtn(r,"handover","Mark as handed over",1));
+  if(owner&&r.status==="handed_over"&&r.item_type!=="free")b.push(actBtn(r,"return","Mark as returned",1));
+  if(!owner&&(r.status==="pending"||r.status==="accepted"))b.push(actBtn(r,"cancel","Cancel request"));
+  if(DONE(r))b.push(btn2("data-review",r.id,"Leave a review"));
+  return b.join("");
+}
+function reqCard(r){
+  const owner=S.user.id===r.owner_id,who=owner?r.requester_name:r.owner_name;
+  const dates=r.start_date?`<span class="nw">${esc(day(r.start_date))}</span> to <span class="nw">${esc(day(r.end_date))}</span>`:"No dates, giveaway";
+  return `<article class="rcard" data-request="${r.id}"><div class="top"><h3 class="t-title3">${esc(r.item_title)}</h3><span class="badge t-cap3${r.status==="accepted"||DONE(r)?" free":""}">${STATUS[r.status]||esc(r.status)}</span></div>
+<p class="t-body6 sec">${owner?"Requested by":"Owner"}: ${esc(who)} · ${label[r.item_type]} · ${dates}${r.total_price?" · ₹"+r.total_price+" total":""}</p>
+${r.message?`<p class="t-body6">“${esc(r.message)}”</p>`:""}
+<div class="acts2">${actionsFor(r)}${btn2("data-open",r.id,"Open conversation")}</div></article>`;
+}
+function myItem(i){
+  const st=i.status==="available"?"Available":i.status==="reserved"?"Reserved":"Given away";
+  return `<article class="rcard"><div class="top"><h3 class="t-title3">${esc(i.title)}</h3><span class="badge t-cap3">${st}</span></div>
+<p class="t-body6 sec">${label[i.type]} · ${price(i)} · ${esc(i.category)}</p>
+<div class="acts2">${i.status==="available"?btn2("data-edit",i.id,"Edit"):""}${btn2("data-del",i.id,"Delete")}</div></article>`;
+}
+function savedItem(i){
+  const own=i.owner_id===S.user.id,can=i.status==="available"&&!own;
+  return `<article class="rcard"><div class="top"><h3 class="t-title3">${esc(i.title)}</h3><span class="badge t-cap3${i.type==="free"?" free":""}">${label[i.type]}</span></div>
+<p class="t-body6 sec">${esc(i.owner_name)}, ${esc(i.college)}, ${esc(i.city)} · ${price(i)}${can?"":" · Not available"}</p>
+<div class="acts2">${can?btn2("data-req2",i.id,"Request",1):""}${btn2("data-unsave",i.id,"Remove")}</div></article>`;
+}
+function noteRow(n){
+  return `<article class="rcard"><p class="t-body5">${esc(n.text)}</p><p class="t-cap5 mute">${day(n.created_at)} · ${n.read?"Read":"New"}</p>${n.request_id?`<div class="acts2">${btn2("data-open",n.request_id,"Open request")}</div>`:""}</article>`;
+}
+async function loadTab(){
+  const body=$("#dashBody");
+  document.querySelectorAll("#tabs [data-tab]").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===D.tab));
+  if(!S.user){body.innerHTML=emptyBox("Log in to see your dashboard","Your requests, listings, saved items and alerts will appear here.");return}
+  body.innerHTML='<p class="t-body3 mute" role="status">Loading…</p>';
+  const my=++D.seq;let html="";
+  try{
+    if(D.tab==="received"||D.tab==="sent"){
+      D.reqs=(await api("GET","/me/requests/"+D.tab)).requests;
+      if(D.tab==="sent"){S.requested=new Set(D.reqs.filter(r=>OPEN.includes(r.status)).map(r=>r.item_id));if(S.items.length)draw()}
+      html=D.reqs.length?D.reqs.map(reqCard).join(""):D.tab==="received"?emptyBox("No requests yet","When a student asks for one of your items, it shows up here."):emptyBox("You have not requested anything yet","Browse the marketplace and send your first request.");
+    }else if(D.tab==="listings"){
+      D.mine=(await api("GET","/me/items?per_page=50")).items;
+      html=D.mine.length?D.mine.map(myItem).join(""):emptyBox("No listings yet","Use List an item to share something with other students.");
+    }else if(D.tab==="saved"){
+      D.saved=(await api("GET","/me/wishlist")).items;
+      html=D.saved.length?D.saved.map(savedItem).join(""):emptyBox("Nothing saved yet","Press Save on any item in the marketplace to keep it here.");
+    }else{
+      const d=await api("GET","/me/notifications");D.notes=d.notifications;setUnread(d.unread);
+      html=(d.unread?`<div class="acts2">${btn2("data-readall","1","Mark all as read")}</div>`:"")+(d.notifications.length?d.notifications.map(noteRow).join(""):emptyBox("No alerts yet","You will be notified about requests, messages and handovers."));
+    }
+    if(my===D.seq)body.innerHTML=`<div class="list">${html}</div>`;
+  }catch(e){if(my===D.seq)body.innerHTML=errBox(e.message)}
+}
+async function afterChange(){
+  await loadRequested();
+  await Promise.all([loadTab(),load(),pollNotes()]);
+  if(conv&&$("#convDlg").open)await refreshConv(true).catch(()=>{});
+}
+
+/* conversation dialog: request details, actions and messages */
+let conv=null,poll=null;
+const rowOf=m=>`<div class="bubble${m.sender_id===S.user.id?" me":""}"><p class="t-cap4">${m.sender_id===S.user.id?"You":esc(m.sender_name)} · ${esc(m.created_at.slice(0,16))}</p><p class="t-body6">${esc(m.body)}</p></div>`;
+async function refreshConv(full){
+  const id=conv.id,r=(await api("GET","/requests/"+id)).request;
+  const msgs=(await api("GET","/requests/"+id+"/messages?after="+(full?0:conv.last))).messages;
+  if(!conv||conv.id!==id)return;
+  conv.r=r;const owner=S.user.id===r.owner_id,other=owner?r.requester_id:r.owner_id,otherName=owner?r.requester_name:r.owner_name;
+  $("#convTitle").textContent=r.item_title;
+  $("#convInfo").textContent=STATUS[r.status]+" · "+label[r.item_type]+" · "+(owner?"Requested by ":"Owner: ")+otherName+(r.start_date?" · "+day(r.start_date)+" to "+day(r.end_date):"");
+  $("#convActs").innerHTML=actionsFor(r)+btn2("data-reportuser",other+"|"+otherName,"Report "+esc(otherName));
+  const th=$("#thread");
+  if(full)th.innerHTML="";
+  if(full&&!msgs.length)th.innerHTML='<p class="t-body6 mute" id="noMsg">No messages yet. Say hello and agree on a pickup spot.</p>';
+  else if(msgs.length){const nm=$("#noMsg");if(nm)nm.remove();th.insertAdjacentHTML("beforeend",msgs.map(rowOf).join(""));th.scrollTop=th.scrollHeight}
+  if(full)conv.last=0;
+  msgs.forEach(m=>{if(m.id>conv.last)conv.last=m.id});
+  const closed=r.status==="rejected"||r.status==="cancelled",f=$("#msgForm");
+  f.body.disabled=closed;$("#msgSend").disabled=closed;
+  f.body.placeholder=closed?"This request is closed, so messages are turned off.":"";
+}
+async function openConv(id){
+  conv={id,last:0,r:null};
+  $("#convTitle").textContent="Request";$("#convInfo").textContent="";$("#convActs").innerHTML="";
+  $("#thread").innerHTML='<p class="t-body6 mute" role="status">Loading…</p>';show($("#msgErr"),"");$("#msgForm").reset();
+  $("#convDlg").showModal();
+  clearInterval(poll);poll=setInterval(()=>{if(conv&&$("#convDlg").open)refreshConv(false).catch(()=>{})},5000);
+  try{await refreshConv(true)}catch(e){$("#thread").innerHTML=`<p class="t-body6" role="alert">Error: ${esc(e.message)}</p>`;$("#msgSend").disabled=true}
+}
+$("#convDlg").addEventListener("close",()=>{clearInterval(poll);conv=null});
+$("#msgForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target;show($("#msgErr"),"");
+  try{await api("POST","/requests/"+conv.id+"/messages",{body:f.body.value});f.reset();await refreshConv(false);pollNotes()}
+  catch(err){show($("#msgErr"),err.message)}
+});
+
+/* reviews and reports */
+let reviewFor=0,reportTarget=null;
+$("#revForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target;show($("#revErr"),"");
+  try{await api("POST","/requests/"+reviewFor+"/reviews",{rating:Number(f.rating.value),comment:f.comment.value});$("#revDlg").close();note("Thanks, your review was saved.")}
+  catch(err){show($("#revErr"),err.message)}
+});
+$("#repForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target;show($("#repErr"),"");
+  try{await api("POST","/reports",{target_type:reportTarget.type,target_id:reportTarget.id,reason:f.reason.value});$("#repDlg").close();note("Report sent. Thank you for keeping the community safe.")}
+  catch(err){show($("#repErr"),err.message)}
+});
+function openReport(type,id,name){
+  if(!S.user)return openAuth("login");
+  reportTarget={type,id};$("#repTitle").textContent="Report "+name;$("#repForm").reset();show($("#repErr"),"");$("#repDlg").showModal();
+}
+
+/* one click handler for every dashboard and card action */
+document.addEventListener("click",async e=>{
+  const c=s=>e.target.closest(s);let b;
+  if(b=c("#tabs [data-tab]")){D.tab=b.dataset.tab;loadTab()}
+  else if(b=c("[data-act]")){
+    b.disabled=true;
+    try{await api("POST","/requests/"+b.dataset.rid+"/"+b.dataset.act);note(OKMSG[b.dataset.act]);await afterChange()}
+    catch(err){note(err.message,true);b.disabled=false}
+  }
+  else if(b=c("[data-open]"))openConv(+b.dataset.open);
+  else if(b=c("[data-review]")){reviewFor=+b.dataset.review;$("#revForm").reset();show($("#revErr"),"");$("#revDlg").showModal()}
+  else if(b=c("[data-reportuser]")){const [id,name]=b.dataset.reportuser.split("|");openReport("user",+id,name)}
+  else if(b=c("[data-report]")){const it=S.items.find(i=>i.id===+b.dataset.report);openReport("item",+b.dataset.report,it?it.title:"item")}
+  else if(b=c("[data-save]")){
+    if(!S.user)return openAuth("login");
+    const id=+b.dataset.save,on=S.saved.has(id);b.disabled=true;
+    try{await api(on?"DELETE":"POST","/wishlist/"+id);on?S.saved.delete(id):S.saved.add(id);
+      document.querySelectorAll('[data-save="'+id+'"]').forEach(x=>{x.textContent=on?"Save":"Saved";x.setAttribute("aria-pressed",!on)});
+      note(on?"Removed from saved items.":"Saved. Find it in your dashboard.");if(D.tab==="saved")loadTab()}
+    catch(err){note(err.message,true)}
+    b.disabled=false;
+  }
+  else if(b=c("[data-unsave]")){
+    try{await api("DELETE","/wishlist/"+b.dataset.unsave);S.saved.delete(+b.dataset.unsave);note("Removed from saved items.");loadTab();draw()}catch(err){note(err.message,true)}
+  }
+  else if(b=c("[data-req2]"))startRequest(D.saved.find(i=>i.id===+b.dataset.req2));
+  else if(b=c("[data-edit]")){
+    const i=D.mine.find(x=>x.id===+b.dataset.edit),f=$("#listForm");if(!i)return;
+    S.editId=i.id;$("#listTitle").textContent="Edit listing";
+    ["title","category","condition","type","college","city","pickup","description"].forEach(k=>f[k].value=i[k]);
+    f.price.value=i.type==="rent"?i.price:"";$("#priceRow").hidden=i.type!=="rent";show($("#listErr"),"");$("#listDlg").showModal();
+  }
+  else if(b=c("[data-del]")){
+    if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Confirm delete";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},4000);return}
+    try{await api("DELETE","/items/"+b.dataset.del);note("Listing deleted.");loadTab();load()}catch(err){note(err.message,true);delete b.dataset.sure;b.textContent="Delete"}
+  }
+  else if(b=c("[data-readall]")){try{await api("POST","/me/notifications/read");setUnread(0);loadTab()}catch(err){note(err.message,true)}}
+  else if(b=c("[data-retry]"))loadTab();
+});
+
+/* start up */
+(async()=>{
+  try{
+    const c=await api("GET","/categories");
+    c.categories.forEach(x=>{cat.add(new Option(x,x));$("#listForm").category.add(new Option(x,x))});
+    c.conditions.forEach(x=>$("#listForm").condition.add(new Option(x,x)));
+    $("#listForm").condition.value="Good";
+  }catch(e){}
+  $("#priceRow").hidden=true;
+  if(S.token){try{const d=await api("GET","/me");setSession(S.token,d.user);await loadRequested()}catch(e){setSession(null,null)}}
+  else loadTab();
+  load();
+})();
+
+$("#theme").addEventListener("click",()=>{
+  const r=document.documentElement,dark=matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=(r.dataset.theme||(dark?"dark":"light"))==="dark"?"light":"dark";
+});
+/* tagline word by word reveal */
+const t=$("#tagline");
+t.innerHTML=t.textContent.trim().split(" ").map((w,i)=>`<span class="w" style="transition-delay:${i*60}ms">${w}</span>`).join(" ");
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){t.classList.add("on");io.disconnect()}},{threshold:.4});io.observe(t);
+}else{t.classList.add("on")}
+document.querySelectorAll(".how li:not(:last-child)").forEach(li=>{
+  const d=document.createElement("div");d.className="rule";d.style.gridColumn="1 / -1";d.style.marginTop="var(--s300)";li.appendChild(d);
+});
+</script>
+</body>
+</html>
