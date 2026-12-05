@@ -1,0 +1,16 @@
+{
+  "name": "borrow-and-give",
+  "version": "1.0.0",
+  "description": "Borrow & Give - Peer-to-peer student marketplace for borrowing, renting, and giving away items.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
